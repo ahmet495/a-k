@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>I love you bbe</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  }
+  .scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    perspective: 800px;
+    overflow: hidden;
+  }
+  .text {
+    position: absolute;
+    color: #ffd6f2;
+    white-space: nowrap;
+    font-weight: 700;
+    user-select: none;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px #ff66cc,
+      0 0 20px #ff33aa,
+      0 0 40px #ff0088,
+      0 0 70px #cc0066;
+    animation: float linear infinite;
+  }
+  .heart {
+    display: inline-block;
+    margin-left: 6px;
+  }
+  .pic {
+    position: absolute;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow:
+      0 0 10px rgba(255, 102, 204, 0.6),
+      0 0 25px rgba(255, 51, 170, 0.4);
+    user-select: none;
+    pointer-events: none;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% {
+      transform: translateZ(-600px) translateY(0) rotate(var(--rot, 0deg));
+      opacity: 0;
+    }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% {
+      transform: translateZ(800px) translateY(-40px) rotate(var(--rot, 0deg));
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="scene" id="scene"></div>
+<script>
+  const scene = document.getElementById('scene');
+  // === KELİMELER ===
+  const messages = [
+    'I love you bbe',
+    'I love you',
+    'My love',
+    'My life',
+    'Darling',
+    'Honey',
+    'Angel',
+    'Dearest',
+    'My heart is yours',
+    "I'm in love with you"
+  ];
+  // === RESİMLER (BURAYI KENDİ RESİMLERİNLE DEĞİŞTİR) ===
+  // Aynı klasördeki dosya adı ya da tam URL kullanabilirsin.
+ const images = [
+  'ekran1.jpg',
+  'ekran2.jpg',
+  'ekran3.jpg',
+  'ekran4.jpg',
+  'ekran5.jpg',
+  'ekran6.jpg',
+  'ekran7.jpg',
+  'ekran8.jpg',
+  'melo.jpg'
+];
+  const TEXT_COUNT = 70;   // uçuşan yazı sayısı
+  const IMAGE_COUNT = 12;  // uçuşan resim sayısı
+  function rand(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function spawnText() {
+    const el = document.createElement('div');
+    el.className = 'text';
+    el.innerHTML = pick(messages) + '<span class="heart">♥</span>';
+    el.style.fontSize = rand(14, 56) + 'px';
+    el.style.top = rand(0, 100) + '%';
+    el.style.left = rand(-10, 90) + '%';
+    el.style.setProperty('--rot', rand(-15, 15) + 'deg');
+    const duration = rand(6, 14);
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = '-' + rand(0, duration) + 's';
+    scene.appendChild(el);
+  }
+  function spawnImage() {
+    const el = document.createElement('img');
+    el.className = 'pic';
+    el.src = pick(images);
+    el.alt = '';
+    // Küçük resim boyutu (px). İstersen aralığı değiştir.
+    const size = rand(60, 120);
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.top = rand(0, 100) + '%';
+    el.style.left = rand(-5, 90) + '%';
+    el.style.setProperty('--rot', rand(-15, 15) + 'deg');
+    const duration = rand(7, 15);
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = '-' + rand(0, duration) + 's';
+    scene.appendChild(el);
+  }
+  for (let i = 0; i < TEXT_COUNT; i++) spawnText();
+  for (let i = 0; i < IMAGE_COUNT; i++) spawnImage();
+</script>
+</body>
+</html>
